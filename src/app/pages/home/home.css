@@ -1,0 +1,119 @@
+/* MAIN HOME */
+.home-museo {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* SECCIÓN INTRO */
+.intro {
+  background: linear-gradient(135deg, #4ad9d9, #2c9c9c);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.intro h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.intro h1 .resaltar {
+  font-weight: bold;
+  color: #fffacd;
+}
+
+.intro h5 {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.cta-home {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-cta {
+  background-color: #fffacd;
+  color: #2c9c9c;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+  background-color: #ffe47a;
+  transform: translateY(-3px);
+}
+
+.btn-cta-outline {
+  background-color: transparent;
+  border: 2px solid #fffacd;
+  color: #fffacd;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-outline:hover {
+  background-color: #fffacd;
+  color: #2c9c9c;
+  transform: translateY(-3px);
+}
+
+/* EXPOSICIONES DESTACADAS */
+.exposiciones-destacadas {
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+}
+
+.exposiciones-destacadas h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #2c9c9c;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta-info {
+  padding: 15px;
+}
+
+.tarjeta-info h3 {
+  margin: 0 0 10px;
+  color: #2c9c9c;
+}
+
+.tarjeta-info p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}

@@ -1,0 +1,13 @@
+<h3>{{titulo}}</h3>
+
+<div>
+	<button style="margin-bottom:1rem" type="button" mat-raised-button (click)="cargadorArchivo.click()">Subir Obra Destacada</button>
+	<input type="file" hidden #cargadorArchivo accept="image/*" (change)="cambio($event)">
+</div>
+
+<div>
+	@if(imagenBase64){
+		<img [src]="imagenBase64" width="169" heigth="250" >
+	}@else if(urlImagenActual){
+        <img [src]="urlImagenActual" width="169" height="250">}
+</div>

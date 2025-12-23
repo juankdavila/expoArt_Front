@@ -1,0 +1,47 @@
+<div class="container mt-4">
+
+  <div class="header-section mt-5">
+    <h2>Obras Diseño Gráfico</h2>
+  </div>
+
+  @if (obras.length > 0) {
+    <div class="row mt-5">
+      @for (obra of obras; track obra.obraId) {
+        <div class="col-md-4 mb-4">
+          <div class="card shadow h-100">
+            <img [src]="obra.imagen" class="card-img-top obra-imagen" [alt]="obra.titulo" />
+            <div class="card-body">
+              <h5 class="card-title">{{ obra.titulo }}</h5>
+
+              <p class="card-text descripcion">{{ obra.descripcion }}</p>
+
+              <div class="obra-info">
+
+
+
+                <div class="info-item total">
+                  <span>Total: ${{ obra }}</span>
+                </div>
+
+
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between aling-items-center">
+                    <button  type="button" class="btn btn-sm btn-dark">
+                        <i class="fa-solid fa-cart-shopping" style="color: rgb(234, 150, 47);"></i> Agregar</button>
+                        <small class="fw-bold" style="color: crimson;">{{obra.precio | currency}}</small>
+                </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="alert alert-info text-center mt-5">
+      <h4>No hay obras disponibles</h4>
+      <p>Sé el primero en publicar una obra en esta categoría</p>
+    </div>
+  }
+
+</div>
+

@@ -1,0 +1,27 @@
+<main class="galeria-home">
+
+  <!-- Introducción motivadora -->
+  <section class="intro-galeria">
+    <h1>🎨 Galería de Arte</h1>
+    <p>Explora la creatividad de nuestros artistas. ¡Déjate inspirar por cada obra!</p>
+  </section>
+
+  <!-- Galería de obras -->
+  <section class="galeria-obras">
+    <div class="tarjetas">
+      @for(obra of obras; track $index) {
+        <div class="tarjeta">
+          <div class="imagen-wrapper">
+            <img [src]="'data:image/jpeg;base64,' + obra.imagen" alt="{{obra.titulo}}">
+          </div>
+          <div class="info-tarjeta">
+            <h3>{{obra.titulo}}</h3>
+            <p>{{obra.descripcion}}</p>
+            <small>👨‍🎨 {{obra.nombreUsuario}}</small>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+</main>

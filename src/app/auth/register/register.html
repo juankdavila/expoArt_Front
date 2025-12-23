@@ -1,0 +1,33 @@
+<div class="register-container">
+  <form (ngSubmit)="handleRegister()" class="register-form">
+  <h1>Registro de Usuario</h1>
+
+  @if (mensaje) {
+      <p style="color: green">{{ mensaje }}</p>
+    }
+
+    @if (error) {
+      <p style="color: red">{{ error }}</p>
+    }
+
+  <div class="form-group">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" [(ngModel)]="nombre" name="nombre" type="text" required />
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input id="email" [(ngModel)]="email" name="email" type="email" required />
+  </div>
+
+  <div class="form-group">
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" [(ngModel)]="contrasena" name="contrasena" type="password" required />
+  </div>
+
+
+
+  <button type="submit">Registrarse</button>
+</form>
+
+</div>

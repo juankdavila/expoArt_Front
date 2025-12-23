@@ -1,0 +1,54 @@
+<h2 class="titulo">Panel del Administrador</h2>
+
+<div class="grid-tarjetas">
+  @for (obra of obrasFiltradas; track obra.obraId) {
+    <div class="card-obra">
+
+      <div class="imagen-contenedor">
+        <img [src]="'data:image/jpeg;base64,' + obra.imagen">
+      </div>
+
+      <div class="contenido">
+        <h3>{{ obra.titulo }}</h3>
+
+        <p class="meta">Artista: {{ obra.nombreUsuario }}</p>
+        <p class="meta">Categoría: {{ obra.nombreCategoria }}</p>
+
+        <p class="meta" *ngIf="obra.fechaPublicacion">
+          {{ obra.fechaPublicacion | date:'dd/MM/yyyy' }}
+        </p>
+
+        <p class="estado">
+          {{
+            obra.estado_Obra === 0 ? 'Pendiente' :
+            obra.estado_Obra === 1 ? 'Aprobada' :
+            'Rechazada'
+          }}
+        </p>
+
+        @if (obra.estado_Obra === 0) {
+          <div class="acciones">
+            <button class="btn aprobar" (click)="aprobarObra(obra.obraId)">
+              Aprobar
+            </button>
+            <button class="btn rechazar" (click)="rechazarObra(obra.obraId)">
+              Rechazar
+            </button>
+          </div>
+        }
+
+        @if (obra.estado_Obra === 1) {
+  <div class="acciones">
+    <button
+      class="btn destacar"
+      (click)="cambiarDestacada(obra)">
+      {{ obra.destacada ? 'Quitar destacada' : 'Destacar en Home' }}
+    </button>
+  </div>
+}
+      </div>
+
+    </div>
+  }
+</div>
+

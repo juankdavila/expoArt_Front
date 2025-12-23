@@ -1,0 +1,25 @@
+<div class="layout-container" [class.sidebar-open]="sidebarAbierto">
+
+  <!-- HEADER -->
+  <app-header
+    [sidebarAbierto]="sidebarAbierto"
+    [ocultarBoton]="ocultarBoton"
+    (toggleSidebarEvent)="toggleSidebar()"
+    [class.shifted]="sidebarAbierto">
+  </app-header>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" [class.open]="sidebarAbierto">
+    <app-sidebar (cerrar)="cerrarSidebar()"></app-sidebar>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-content" [class.shifted]="sidebarAbierto">
+    <main class="contenido-principal">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <app-footer [class.shifted]="sidebarAbierto"></app-footer>
+</div>

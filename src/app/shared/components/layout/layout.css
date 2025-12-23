@@ -1,0 +1,57 @@
+.layout-container{
+  position: relative;
+}
+
+
+/* Se desplaza con el sidebar */
+.layout-container.sidebar-open .hamburger-btn-fixed {
+  margin-left: 260px; /* ancho del sidebar */
+}
+
+.menu-text {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0px; /* debajo del header */
+  left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: rgb(36, 40, 41);
+  box-shadow: 2px 0 10px rgba(224, 200, 200, 0.2);
+  transition: left 0.4s ease;
+  z-index: 1050;
+  overflow-y: auto;
+
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+/* CONTENIDO PRINCIPAL (se mueve al abrir el menú) */
+.main-content {
+  transition: margin-left 0.4s ease;
+
+}
+
+.main-content.shifted {
+  margin-left: 260px;
+}
+/* HEADER y FOOTER se desplazan igual que main-content */
+app-header,
+app-footer {
+  transition: margin-left 0.4s ease;
+  margin-left: 0;
+}
+app-header.shifted,
+app-footer.shifted {
+  margin-left: 260px; /* mismo ancho que sidebar */
+}
+

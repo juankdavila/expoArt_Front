@@ -1,0 +1,94 @@
+/* Contenedor del formulario más compacto */
+.formulario {
+  max-width: 500px; /* reducido de 700px */
+  margin: 20px auto; /* menos margen superior */
+  padding: 15px; /* menos padding */
+  background-color: #f9f9f9;
+  border-radius: 12px; /* bordes ligeramente más pequeños */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* sombra más sutil */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* menos espacio entre campos */
+}
+
+/* Campos de Material */
+mat-form-field {
+  width: 100%;
+  font-size: 0.9rem; /* tamaño de fuente más pequeño */
+}
+
+mat-label {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* Textarea más alto y compacto */
+textarea[matInput] {
+  resize: none;
+  font-size: 0.9rem;
+}
+
+/* Imagen seleccionada */
+app-input-img {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Botones de acción más pequeños */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+button[mat-flat-button] {
+  flex: 1;
+  background-color: #007bff;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  padding: 6px 0;
+}
+
+button[mat-flat-button]:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+a[mat-stroked-button] {
+  flex: 1;
+  text-align: center;
+  color: #007bff;
+  border-color: #007bff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  transition: 0.3s;
+}
+
+a[mat-stroked-button]:hover {
+  background-color: #e7f1ff;
+  transform: translateY(-1px);
+}
+
+/* Errores más pequeños */
+mat-error {
+  font-size: 0.75rem;
+  color: #f44336;
+}
+
+/* Fecha picker y select */
+.mat-datepicker-toggle {
+  color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .formulario-pintura {
+    padding: 15px;
+    max-width: 90%;
+  }
+}

@@ -1,0 +1,32 @@
+<div class="login-container">
+  <form (ngSubmit)="handleLogin()" class="login-form">
+    <h6>Ingresa tu e-mail y contraseña para ingresar</h6>
+    <h1 class="subtitle">Iniciar Sesión</h1>
+
+    <!-- Mostrar error -->
+    <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+    <div class="form-group">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="ejemplo@correo.com" required />
+    </div>
+
+    <div class="form-group">
+      <label for="contrasena">Contraseña</label>
+      <input type="password" id="contrasena" [(ngModel)]="contrasena" name="contrasena" placeholder="********" required />
+    </div>
+
+    <button type="submit" class="btn-login">Acceder</button>
+
+    <!-- Mostrar información del usuario después de logear -->
+    <div class="usuario-info" *ngIf="usuario">
+      <p>Usuario: {{ usuario.nombre }}</p>
+      <p>Email: {{ usuario.email }}</p>
+      <p>Rol: {{ usuario.rol }}</p>
+    </div>
+
+    <p class="registro-texto">
+  ¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a>
+</p>
+  </form>
+</div>

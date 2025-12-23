@@ -1,0 +1,79 @@
+<div class="perfil-container">
+
+  <div class="perfil-header">
+    <div class="perfil-info">
+      <h2>{{ usuario.nombre }}</h2>
+      <p class="rol">
+        {{ esEstudiante() ? 'Estudiante'
+          : esVisitante() ? 'Visitante'
+          : 'Administrador' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="perfil-body">
+
+    @if (esEstudiante() && !mostrarFormulario) {
+      <div class="panel-estudiante">
+        <h3>Crear obra</h3>
+
+        <label>Selecciona categoría:</label>
+        <select [(ngModel)]="categoriaSeleccionada">
+          <option [ngValue]="null">-- Seleccionar --</option>
+@for (cat of categorias; track cat) {
+  <option [ngValue]="cat.id">{{ cat.nombre }}</option>
+}
+
+        </select>
+
+        <button (click)="abrirFormularioNuevaObra()" [disabled]="!categoriaSeleccionada">
+          Crear obra
+        </button>
+      </div>
+    }
+
+    @if (mostrarFormulario) {
+      <app-formulario
+
+      [modelo]="obraEditando"
+      [categoriaSeleccionada]="categoriaSeleccionada"
+  (posteoFormulario)="guardarObra($event)"
+  (cancelarFormulario)="cerrarFormulario()">
+      </app-formulario>
+    }
+
+
+    @if (esEstudiante() && obras.length > 0) {
+      <div>
+        <h3>Mis Obras</h3>
+        <div class="obras-lista">
+          @for (obra of obras; track obra) {
+            <div class="obra-card">
+              <img [src]="'data:image/jpeg;base64,' + obra.imagen" alt="{{ obra.titulo }}">
+              <div class="obra-info">
+                <h4>{{ obra.titulo }}</h4>
+                <p>{{ obra.descripcion }}</p>
+                <p>Categoría: {{ getNombreCategoria(obra.categoriaId) }}</p>
+                <p>Precio: ${{ obra.precio }}</p>
+              </div>
+              <div class="acciones-obra">
+                <button (click)="editarObra(obra)">Editar</button>
+                <button (click)="eliminarObra(obra.obraId)">Eliminar</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+
+    @if (esVisitante()) {
+      <div>
+        <h3>Bienvenido visitante</h3>
+        <p>Explora las obras disponibles en nuestra galería.</p>
+      </div>
+    }
+
+
+  </div>
+</div>

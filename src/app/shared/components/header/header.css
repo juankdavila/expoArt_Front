@@ -1,0 +1,148 @@
+/* CONTENEDOR GENERAL DEL HEADER */
+.header-wrapper {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  background-color: #36505a;
+  padding: 0.1rem 0;
+  box-sizing: border-box;
+  transition: margin-left 0.4s ease;
+}
+
+/* Header desplazable con sidebar */
+.header-wrapper.shifted {
+  margin-left: 260px; /* ancho del sidebar */
+}
+
+/* BARRA SUPERIOR */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+/* LOGO */
+.logo-img {
+  height: 100px;
+}
+
+.slogan {
+  color: #e0f7f1;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* BUSCADOR */
+.search-container {
+  background-color: #2d4047;
+  border-radius: 5px;
+  padding: 6px 14px;
+  width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #b8e8dc;
+}
+
+.search-select {
+  background: transparent;
+  border: none;
+  color: #fff;
+  border-left: 1px solid rgba(255,255,255,0.3);
+  padding-left: 8px;
+}
+
+/* USUARIO */
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-name {
+  color: #ffc107;
+  font-size: 0.9rem;
+}
+
+/* BOTÓN MENÚ */
+.hamburger-btn-fixed {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 0;
+  text-transform: uppercase;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.hamburger-btn-fixed mat-icon {
+  font-size: 20px;
+}
+
+.hamburger-btn-fixed:hover {
+  transform: translateY(-2px);
+}
+
+.hamburger-btn-fixed.hide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* BARRA INSTITUCIONAL */
+.header-bottom {
+  background-color: #374549;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.institucion-text {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.social-icons a {
+  font-size: 22px;
+  margin-right: 15px; /* separación entre iconos */
+  transition: transform 0.2s ease;
+}
+
+/* Instagram */
+.social-icons a.instagram {
+  color: #E1306C;
+}
+
+/* Facebook */
+.social-icons a.facebook {
+  color: #1877F2;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+
