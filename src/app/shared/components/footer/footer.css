@@ -1,36 +1,27 @@
-/* HACE QUE TODA LA PÁGINA TENGA ALTURA COMPLETA */
 html, body {
   height: 100%;
   margin: 0;
-  padding: 0;
+  body {
+  padding-bottom: 48px; /* igual o mayor a la altura del footer */
+}
 }
 
-/* CONTENEDOR PRINCIPAL */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+.container {
+  position: relative;
+  min-height: 100vh; /* o el alto que tú necesites */
+  padding: 20px;
+  padding-bottom: 50px; /* espacio para el footer */
 }
 
-/* AJUSTA EL CONTENIDO PARA QUE NO SEA TAPADO POR EL FOOTER */
-.content {
-  flex: 1;
-  padding-bottom: 70px; /* ALTURA DEL FOOTER */
-}
-
-/* FOOTER FIJO */
-.footer {
+footer {
   position: fixed;
-  left: 0;
   bottom: 0;
+  left: 0;
   width: 100%;
-  height: 60px;
-
-  background: #1f1f1f;
-  color: #fff;
   text-align: center;
-  padding: 15px 0;
+  padding: 12px;
+  background-color: #222;
+  color: #fff;
   font-size: 14px;
-
-  z-index: 500; /* DEBAJO DEL HEADER PERO ENCIMA DEL CONTENIDO */
+  z-index: 1000;
 }

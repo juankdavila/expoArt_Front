@@ -1,4 +1,4 @@
-import { Categorias } from './../pages/categorias/categorias';
+import { Categorias } from '../pages/categorias/categorias';
 export interface ObraDTO {
   obraId: number;            // ObraID
   usuarioId: number;         // UsuarioID
@@ -19,7 +19,7 @@ export interface ObraDTO {
 export interface ObrasCreacionDTO {
   titulo: string;
   descripcion: string;
-  imagen: string;
+  imagen?: string;
   precio: number;
   categoriaId: number;
 }

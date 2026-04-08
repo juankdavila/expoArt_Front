@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, inject } from '@angular/core';
-import { RouterLink, RouterModule, RouterOutlet } from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { RouterModule, RouterOutlet } from '@angular/router';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
@@ -34,10 +34,10 @@ export class Layout {
     const posicionActual = window.scrollY;
 
     if (posicionActual > this.ultimaPosicionScroll && posicionActual > 50) {
-      // 🔽 Bajando → ocultar botón
+      //  Bajando → ocultar botón
       this.ocultarBoton = true;
     } else {
-      // 🔼 Subiendo → mostrar botón
+      // Subiendo → mostrar botón
       this.ocultarBoton = false;
     }
 

@@ -24,7 +24,7 @@
   width: 260px;
   height: 100vh;
   background: rgb(36, 40, 41);
-  box-shadow: 2px 0 10px rgba(224, 200, 200, 0.2);
+  box-shadow: 2px 0 10px rgba(105, 22, 22, 0.2);
   transition: left 0.4s ease;
   z-index: 1050;
   overflow-y: auto;

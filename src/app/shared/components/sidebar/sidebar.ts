@@ -6,6 +6,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatListModule } from '@angular/material/list';
 import { AuthService } from '../../services/auth.service';
 import { Router, RouterLink, RouterModule } from '@angular/router';
+import { FiltroService } from '../../services/filtro.service';
 
 
 @Component({
@@ -18,6 +19,7 @@ import { Router, RouterLink, RouterModule } from '@angular/router';
 export class Sidebar {
   private router = inject(Router);
   private authService = inject(AuthService);
+  public filtroService = inject(FiltroService)
 
   // Observable del usuario
   usuario$ = this.authService.usuario$;
@@ -26,12 +28,17 @@ export class Sidebar {
 
   cerrarSesionDesdeSidebar() {
     this.authService.logout();
-    this.router.navigate(['/layout']); // redirige al home
-    this.cerrar.emit(); // 🔥 cierra el sidebar al salir
+    this.router.navigate(['/layout']); 
+    this.cerrar.emit(); 
   }
 
   obtenerRutaPerfil(usuario: any) {
     return `/layout/perfil/${usuario.usuarioId}`;
+  }
+  seleccionarCategoria(categoria: string | null) {
+    console.log('Click en categoría:', categoria);
+    this.filtroService.setFiltroCategoria(categoria);
+
   }
 }
 

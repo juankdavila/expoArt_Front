@@ -1,3 +1,4 @@
+import { CarritoService } from './../../services/carrito.service';
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
@@ -5,6 +6,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { FiltroService } from '../../services/filtro.service';
 
 @Component({
   selector: 'app-header',
@@ -16,6 +18,8 @@ import { MatIconModule } from '@angular/material/icon';
 export class Header {
   private router = inject(Router);
   private authService = inject(AuthService);
+  public carritoService = inject(CarritoService)
+  public filtroService = inject(FiltroService)
   categoriasAbiertas = false;
 
 toggleCategorias() {
@@ -24,6 +28,8 @@ toggleCategorias() {
 
 
   usuario: any = null;
+  cantidadCarrito = 0;
+
 
   // Recibido desde Layout
   @Input() sidebarAbierto: boolean = false;
@@ -36,10 +42,22 @@ toggleCategorias() {
   tipoBusqueda = new FormControl('titulo');
 
   ngOnInit() {
-    this.authService.usuario$.subscribe(user => {
-      this.usuario = user;
-    });
-  }
+  this.authService.usuario$.subscribe(user => {
+    this.usuario = user;
+
+    if (this.usuario?.usuarioId) {
+      this.carritoService.cargarCarritoUsuario(this.usuario.usuarioId);
+    }
+  });
+
+  this.carritoService.listaCarrito$.subscribe(items => {
+    this.cantidadCarrito = items.length;
+  });
+}
+
+
+
+
 
   abrirSidebar() {
     this.toggleSidebarEvent.emit();

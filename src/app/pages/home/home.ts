@@ -1,17 +1,17 @@
-import { InputImg } from './../../shared/utils/input-img/input-img';
 import { CommonModule } from '@angular/common';
 import { Component, inject, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ObraDTO } from '../../modelos/obras';
 import { ObraService } from '../../shared/services/obra.service';
-import { ObraAdminDTO } from '../../modelos/obra.admin';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSpinner } from '@angular/material/progress-spinner';
 
 
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, MatButtonModule,MatSpinner],
   templateUrl: './home.html',
   styleUrls: ['./home.css'],
 })
@@ -21,10 +21,13 @@ export class Home implements OnInit {
 
   ExposicionesDestacadas: ObraDTO[] = [];
 
+  loading: boolean = false;
+
+
   categorias = ['diseno', 'pintura', 'escultura', 'ceramica'];
 
 
-  @Input() modelo?: ObraDTO;
+
   imagenes: { [categoria: string]: string } = {};
 
   ngOnInit(): void {
@@ -50,13 +53,19 @@ export class Home implements OnInit {
 }
 
 cargarDestacadas(): void {
-    this.obraService.obtenerObrasDestacadas().subscribe({
-      next: obras => {
-        this.ExposicionesDestacadas = obras;
-      },
-      error: err => console.error('Error cargando destacadas', err)
-    });
-  }
+  this.loading = true; // comienza el loading
+  this.obraService.obtenerObrasDestacadas().subscribe({
+    next: obras => {
+      this.ExposicionesDestacadas = obras;
+      this.loading = false; // termina el loading
+    },
+    error: err => {
+      console.error('Error cargando destacadas', err);
+      this.loading = false; // termina el loading incluso si hay error
+    }
+  });
+}
+
 
 
 
@@ -69,4 +78,6 @@ archivoSeleccionado(file: File, categoria: string) {
       localStorage.setItem(`imagen_${categoria}`, this.imagenes[categoria]);
     }
   }
+
+  
 }

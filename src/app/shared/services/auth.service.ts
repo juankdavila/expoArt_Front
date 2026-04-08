@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 
+
 @Injectable({
   providedIn: 'root',
 })
@@ -45,11 +46,11 @@ export class AuthService {
       .pipe(
         tap(res => {
   const usuario = {
-    id: res.usuarioId,
+    usuarioId: res.usuarioId,
     nombre: res.nombre,
     email: res.email,
     rol: res.rol,
-    token: res.token   // 🔑 añadir aquí
+    token: res.token 
   };
 
   localStorage.setItem('usuario', JSON.stringify(usuario));

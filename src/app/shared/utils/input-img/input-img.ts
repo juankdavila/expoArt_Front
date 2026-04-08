@@ -1,37 +1,33 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { toBase64 } from '../tobase64';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-input-img',
-  imports: [MatButtonModule],
+  standalone: true,
+  imports: [MatButtonModule, MatFormFieldModule, ReactiveFormsModule, MatInputModule, MatSelectModule],
   templateUrl: './input-img.html',
-  styleUrl: './input-img.css'
+  styleUrls: ['./input-img.css']
 })
 export class InputImg {
-  @Input({required:true})
-  titulo!: string;
-
-  @Input()
-  urlImagenActual?: string;
-
-  imagenBase64?: string;
-
-  @Output()
-  archivoSeleccionado = new EventEmitter<File>();
-
-  cambio(event: Event){
-  const input = event.target as HTMLInputElement;
-
-  if(input.files && input.files.length > 0){
-    const file: File = input.files[0];
-
-    toBase64(file).then((valor: string) => this.imagenBase64 = valor)
-    .catch(error => console.log(error));
-
-    this.archivoSeleccionado.emit(file);
-    this.urlImagenActual = undefined;
-  }
-  }
-
+  @Input() urlImagenActual?: string;
+  @Input() titulo: string = 'Subir imagen';
+  @Output() archivoSeleccionado = new EventEmitter<File>();
+  preview?: string;
+  // Método correcto
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.archivoSeleccionado.emit(file);
+      // Generar preview
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.preview = reader.result as string; };
+        reader.readAsDataURL(file);
+      }
+    }
 }
+

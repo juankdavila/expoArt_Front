@@ -1,88 +1,84 @@
 <div class="sidebar-content">
+
+  <!-- HEADER -->
   <div class="sidebar-header">
-    <h4>Colegio de Bellas Artes</h4>
+    <h4>Explora más de <b>expoArt</b></h4>
     <button class="close-btn" (click)="cerrar.emit()">✕</button>
   </div>
 
   <mat-divider></mat-divider>
 
-  <!-- PANEL ADMIN (SOLO ADMIN) -->
-@if ((usuario$ | async)?.rol === 1) {
-  <a
-    mat-list-item
-    routerLink="/layout/admin">
-    <mat-icon>admin_panel_settings</mat-icon>
-    <span>ADMIN PANEL</span>
-  </a>
-}
+  <!-- BODY CON SCROLL -->
+  <div class="sidebar-body">
 
+    <!-- PANEL ADMIN -->
+    @if ((usuario$ | async)?.rol === 1) {
+      <a mat-list-item routerLink="/layout/admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>ADMIN PANEL</span>
+      </a>
 
+      <a mat-list-item routerLink="/layout/usuarios">
+        <mat-icon>people</mat-icon>
+        <span>USUARIOS</span>
+      </a>
+    }
 
-  <mat-nav-list>
+    <mat-nav-list>
 
-    <a mat-list-item routerLink="/layout/home">
-      <mat-icon>home</mat-icon>
-      <span>INICIO</span>
-    </a>
+      <a mat-list-item routerLink="/layout/home">
+        <mat-icon>home</mat-icon>
+        <span>INICIO</span>
+      </a>
 
-    <a mat-list-item routerLink="/layout/perfil">
-    <mat-icon>person</mat-icon>
-    <span>MI PERFIL</span>
-    </a>
+      <a mat-list-item routerLink="/layout/perfil">
+        <mat-icon>person</mat-icon>
+        <span>MI PERFIL</span>
+      </a>
 
-    <a mat-list-item routerLink="/layout/galeria">
-    <span>GALERIAS</span>
-    </a>
+      <a mat-list-item routerLink="/layout/galeria">
+        <mat-icon>collections</mat-icon>
+        <span>GALERÍAS</span>
+      </a>
 
+      <!-- CATEGORÍAS -->
+      <div class="accordion categorias-accordion" id="categoriasAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#categoriasCollapse">
+              CATEGORÍAS
+            </button>
+          </h2>
 
+          <div id="categoriasCollapse" class="accordion-collapse collapse show">
+            <div class="list-group list-group-flush categorias-list">
+              <a class="list-group-item" (click)="seleccionarCategoria(null)">Todas</a>
+              <a class="list-group-item" (click)="seleccionarCategoria('Diseño Gráfico')">Diseño Gráfico</a>
+              <a class="list-group-item" (click)="seleccionarCategoria('Pintura')">Pintura</a>
+              <a class="list-group-item" (click)="seleccionarCategoria('Escultura')">Escultura</a>
+              <a class="list-group-item" (click)="seleccionarCategoria('Cerámica')">Cerámica</a>
+            </div>
+          </div>
+        </div>
+      </div>
 
+    </mat-nav-list>
+  </div>
 
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-      <mat-panel-title>Obras Seleccionadas</mat-panel-title>
-    </mat-expansion-panel-header>
+  <!-- CERRAR SESIÓN -->
+  @if (usuario$ | async) {
+    <div class="sidebar-cerrar-sesion">
+      <a mat-list-item
+         class="logout"
+         (click)="cerrarSesionDesdeSidebar(); cerrar.emit()">
+        <mat-icon>logout</mat-icon>
+        <span>CERRAR SESIÓN</span>
+      </a>
+    </div>
+  }
 
-    <a mat-list-item
-      [routerLink]="['/layout/seleccionadas']"
-      [queryParams]="{ categoria: 'diseno' }">
-    🎨 Diseño
-    </a>
-
-    <a mat-list-item
-      [routerLink]="['/layout/seleccionadas']"
-      [queryParams]="{ categoria: 'pintura' }">
-    🖌 Pintura
-    </a>
-
-    <a mat-list-item
-      [routerLink]="['/layout/seleccionadas']"
-      [queryParams]="{ categoria: 'escultura' }">
-    🗿 Escultura
-    </a>
-
-    <a mat-list-item
-      [routerLink]="['/layout/seleccionadas']"
-      [queryParams]="{ categoria: 'ceramica' }">
-    🍶 Cerámica
-    </a>
-    </mat-expansion-panel>
-
-    <a mat-list-item routerLink="/layout/home" fragment="contacto">
-      CONTACTO
-    </a>
-
-
-    <mat-divider></mat-divider>
-
-    <!-- CERRAR SESIÓN -->
-    @if (usuario$ | async) {
-  <a
-    mat-list-item
-    (click)="cerrarSesionDesdeSidebar(); cerrar.emit()"
-    class="logout">
-    <mat-icon>logout</mat-icon>
-    <span>CERRAR SESIÓN</span>
-  </a>
-}
-  </mat-nav-list>
 </div>

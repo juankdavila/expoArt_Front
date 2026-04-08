@@ -1,138 +1,236 @@
 .perfil-container {
-  width: 100%;          /* ocupa todo el ancho */
-  margin: 130px 0 30px 0; /* solo margen superior e inferior */
-  max-width: none;      /* elimina la restricción */
-  padding: 2rem;
-  background-color: #f5f8fa;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  margin: 120px auto 40px;
+  padding: 2.5rem 3rem;
+  background-color: #f4f6f8;
+  min-height: calc(100vh - 120px);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  min-height: calc(100vh - 130px);
-  box-sizing: border-box;
 }
 
-
-/* HEADER */
+/* HEADER PERFIL */
 .perfil-header {
+  background-color: #36505a;
+  color: #fff;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 25px;
-  border-bottom: 2px solid #e0e0e0;
-  padding-bottom: 1rem;
 }
 
 .perfil-info h2 {
   margin: 0;
-  font-size: 26px;
-  color: #185838;
-  font-weight: bold;
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .perfil-info .rol {
+  margin-top: 6px;
   font-size: 14px;
-  color: #777;
+  opacity: 0.9;
 }
 
-/* BODY */
-.perfil-body h3 {
-  margin-top: 0;
-  color: #1abc9c;
-  font-size: 20px;
-  margin-bottom: 1rem;
+/* CONTENEDOR DEL SELECT */
+.form-group {
+  margin-bottom: 1.5rem;
 }
 
-/* SELECT Y BOTÓN */
-.perfil-body select {
+/* SELECT PERSONALIZADO */
+#categoria {
   width: 100%;
-  padding: 10px;
-  margin: 10px 0 15px 0;
-  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
   border: 1px solid #ccc;
-  font-size: 14px;
-}
-
-.perfil-body button {
-  padding: 10px 20px;
-  background-color: #1abc9c;
-  color: white;
-  border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.3s;
+  transition: all 0.3s ease;
+  appearance: none; /* eliminar estilo nativo */
 }
 
-.perfil-body button:disabled {
-  background-color: #a3d5d1;
-  cursor: not-allowed;
+/* HOVER Y FOCUS */
+#categoria:hover,
+#categoria:focus {
+  border-color: #327e9c;
+  box-shadow: 0 4px 10px rgba(50, 126, 156, 0.2);
+  outline: none;
 }
 
-.perfil-body button:hover:not(:disabled) {
-  background-color: #16a085;
+/* FLECHA PERSONALIZADA */
+#categoria {
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.65rem auto;
 }
+
 
 /* LISTA DE OBRAS */
 .obras-lista {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr); /* 👈 siempre 4 columnas */
+  gap: 2rem;
+  margin-top: 1.5rem;
 }
 
+/* TARJETA */
 .obra-card {
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 👈 asegura que botones estén abajo */
+  padding: 1rem;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .obra-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }
 
+/* IMAGEN */
 .obra-card img {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: 250px;          /* 👈 altura fija */
+  object-fit: contain;    /* 👈 muestra toda la imagen original */
+  background: #f9f9f9;
+  border-radius: 10px;
+  margin-bottom: 1rem;
 }
 
+/* INFO */
 .obra-info {
-  padding: 1rem;
-  text-align: left;
+  flex-grow: 1;           /* 👈 ocupa espacio intermedio */
+  text-align: center;     /* 👈 título centrado */
 }
 
 .obra-info h4 {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 .5rem 0;
   font-size: 18px;
-  color: #185838;
+  font-weight: 600;
+  color: #1f1f1f;
 }
 
 .obra-info p {
-  margin: 0.3rem 0;
-  font-size: 14px;
+  font-size: 13px;
   color: #555;
+  margin: .25rem 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ESTADO */
+.estado {
+  margin-top: auto;       /* 👈 empuja hacia abajo */
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+.estado.pendiente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.estado.aprobada {
+  background: #d4edda;
+  color: #155724;
 }
 
 /* ACCIONES */
 .acciones-obra {
   display: flex;
-  justify-content: space-between;
-  padding: 0.8rem 1rem 1rem 1rem;
+  gap: .5rem;
+  margin-top: 12px;
 }
 
 .acciones-obra button {
   flex: 1;
-  margin: 0 5px;
   padding: 8px;
-  border-radius: 6px;
-  font-size: 14px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .2s;
 }
-.loading {
+
+.acciones-obra button:first-child {
+  background: #728799;
+  color: #fff;
+}
+
+.acciones-obra button:first-child:hover {
+  background: #222525;
+}
+
+.acciones-obra button:last-child {
+  background: #aa4e4e;
+  color: #faf7f7;
+}
+
+.acciones-obra button:last-child:hover {
+  background: #f70303;
+}
+
+
+/* Botón Crear Obra */
+.btn-crear {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Estado inactivo */
+.btn-crear:disabled {
+  background-color: #5eb2b8;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+/* Estado activo */
+.btn-crear:not(:disabled) {
+   background: -webkit-linear-gradient(to right, #5c514b, #3cb9c9);  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(to right, #4c6e85, #327e9c);
+  color: #fff;
+}
+
+.btn-crear:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.paginacion {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin: 20px 0;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+
+
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .obras-lista {
+    grid-template-columns: repeat(2, 1fr); /* 👈 2 columnas en tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .obras-lista {
+    grid-template-columns: 1fr; /* 👈 1 columna en móviles */
+  }
 }

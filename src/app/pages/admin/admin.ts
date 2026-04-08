@@ -1,3 +1,4 @@
+import { MatSpinner } from '@angular/material/progress-spinner';
 import { Component, inject, OnInit } from '@angular/core';
 import { ObraService } from '../../shared/services/obra.service';
 import { CommonModule } from '@angular/common';
@@ -7,6 +8,9 @@ import { MatDividerModule } from '@angular/material/divider';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { ObraDTO } from '../../modelos/obras';
+import { UsuarioDTO } from '../../modelos/usuario';
+import { AuthService } from '../../shared/services/auth.service';
+import { UsuariosService } from '../../shared/services/usuario.service';
 
 
 @Component({
@@ -15,16 +19,22 @@ import { ObraDTO } from '../../modelos/obras';
   imports: [CommonModule,FormsModule,
   MatIconModule,
   MatButtonModule,
-  MatDividerModule],
+  MatDividerModule, MatSpinner],
   templateUrl: './admin.html',
   styleUrls: ['./admin.css'],
 })
 export class Admin implements OnInit{
   private obraService = inject(ObraService);
+  private authService = inject(AuthService);
+  private usuarioService = inject(UsuariosService);
 
   obras: ObraDTO[] = [];
   estadoFiltro: string = '';
   obrasFiltradas: ObraDTO[] = [];
+  usuarios: UsuarioDTO[] = [];
+  loading: boolean = false;
+  page = 1; size = 12;
+  cantidadTotalRegistros!:number;
 
 
   ngOnInit(): void {
@@ -34,14 +44,18 @@ export class Admin implements OnInit{
   }
 
 
+
   cargarObras(): void {
+    this.loading = true;
     this.obraService.obtenerObrasAdmin().subscribe({
       next: obras => {
         console.log('Obras admin:', obras);
         this.obras = obras;
         this.filtrarObras();
+        this.loading = false; // termina el loading
       },
       error: err => console.error('Error admin:', err)
+
     });
   }
 
@@ -136,6 +150,80 @@ export class Admin implements OnInit{
       });
     }
   });
+}
+cargarUsuarios() {
+  this.loading = true;
+  this.usuarioService.obtenerUsuarios().subscribe({
+    next: u => {
+      this.usuarios = u;
+      this.loading = false;
+    },
+    error: () => this.loading = false
+  });
+}
+
+eliminarUsuario(usuarioId: number) {
+  Swal.fire({
+    title: '¿Eliminar usuario?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, eliminar'
+  }).then(result => {
+    if(result.isConfirmed){
+      this.usuarioService.eliminarUsuario(usuarioId).subscribe({
+        next: () => {
+          this.usuarios = this.usuarios.filter(u => u.usuarioId !== usuarioId);
+          Swal.fire('Eliminado', 'Usuario eliminado correctamente', 'success');
+        },
+        error: () => Swal.fire('Error', 'No se pudo eliminar el usuario', 'error')
+      });
+    }
+  });
+}
+
+eliminarObra(obraId: number) {
+  Swal.fire({
+    title: '¿Eliminar obra?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, eliminar'
+  }).then(result => {
+    if(result.isConfirmed){
+      this.obraService.eliminarObra(obraId).subscribe({
+        next: () => {
+          this.obras = this.obras.filter(o => o.obraId !== obraId);
+          this.filtrarObras(); // 🔹 refresca la lista visible
+          Swal.fire('Eliminado', 'Obra eliminada correctamente', 'success');
+        },
+        error: (err) => {
+          console.error('Error al eliminar obra:', err);
+          Swal.fire('Error', 'No se pudo eliminar la obra', 'error');
+        }
+      });
+    }
+  });
+}
+
+// 🔹 Métodos de paginación con slice
+siguiente() {
+  if (this.page < this.totalPaginas) {
+    this.page++;
+    this.cargarObras();
+  }
+}
+
+anterior() {
+  if (this.page > 1) {
+    this.page--;
+    this.cargarObras();
+  }
+}
+
+  trackByObra(index: number, obra: ObraDTO) {
+    return obra.obraId;
+  }
+  get totalPaginas(): number {
+  return Math.ceil(this.cantidadTotalRegistros / this.size);
 }
 
 

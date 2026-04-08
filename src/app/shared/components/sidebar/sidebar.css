@@ -1,34 +1,40 @@
-/* CONTENEDOR PRINCIPAL DEL SIDEBAR */
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
 .sidebar-content {
   display: flex;
   flex-direction: column;
   height: 100%;
   background-color: #1d1d1d;
   box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
-  overflow-y: auto;
-  padding: 10px 0;
   font-family: 'Roboto', sans-serif;
 }
 
-span{
+/* =========================
+   TEXTO GENERAL
+========================= */
+span {
   color: white;
 }
 
-/* ENCABEZADO DEL SIDEBAR */
+/* =========================
+   HEADER
+========================= */
 .sidebar-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px;
   color: rgb(172, 171, 171);
-
 }
 
 .sidebar-header h4 {
   font-size: 25px;
 }
 
-/* BOTÓN DE CIERRE */
+/* =========================
+   BOTÓN CERRAR SIDEBAR
+========================= */
 .close-btn {
   background: transparent;
   border: none;
@@ -43,22 +49,36 @@ span{
   color: #c8fff4;
 }
 
-/* SEPARADOR MATERIAL */
+/* =========================
+   DIVIDER
+========================= */
 mat-divider {
   margin: 10px 0;
 }
 
-/* LISTA DE NAVEGACIÓN */
+/* =========================
+   BODY (SCROLL AQUÍ)
+========================= */
+.sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* =========================
+   NAV LIST
+========================= */
 mat-nav-list {
   padding: 10px 8px;
 }
 
-/* ITEMS DE LA LISTA */
+/* =========================
+   ITEMS
+========================= */
 a[mat-list-item] {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #444;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 500;
   padding: 10px 15px;
@@ -66,77 +86,89 @@ a[mat-list-item] {
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* EFECTO HOVER */
 a[mat-list-item]:hover {
-  background-color: #302f2f;
-
+  color: #c8fff4 !important;
 }
 
-/* ÍCONOS */
+/* =========================
+   ICONOS
+========================= */
 a[mat-list-item] mat-icon {
   color: #84c3d6;
   font-size: 22px;
 }
 
-/* ÍTEM ACTIVO */
+/* =========================
+   ITEM ACTIVO
+========================= */
 a[mat-list-item].active {
   background-color: #009688;
-
 }
 
 a[mat-list-item].active mat-icon {
   color: white;
 }
 
-mat-expansion-panel {
-  box-shadow: none !important;
-  border: none !important;
-  background: transparent !important;
+/* =========================
+   ACCORDION
+========================= */
+.categorias-accordion .accordion-item {
+  background-color: #1d1d1d;
+  border: none;
 }
 
-/* Encabezado del panel sin borde ni fondo */
-mat-expansion-panel-header {
-  background: transparent !important;
-  border: none !important;
-  padding: 10px 15px;
+.categorias-accordion .accordion-button {
+  background-color: #1d1d1d;
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 1px;
+  box-shadow: none;
 }
 
-/* Título de la categoría */
-mat-panel-title {
-  color: rgb(218, 217, 217);
-
-
+.categorias-accordion .accordion-button:not(.collapsed) {
+  background-color: #1d1d1d;
+  color: #ffffff;
 }
 
-/* Quitar línea inferior cuando se abre */
-.mat-expansion-panel-content {
-  border: none !important;
-  background: white;
+.categorias-accordion .accordion-button::after {
+  filter: invert(1);
 }
 
-/* Subopciones del panel */
-mat-expansion-panel a[mat-list-item] {
+/* =========================
+   LISTA CATEGORÍAS
+========================= */
+.categorias-list .list-group-item {
+  background-color: #1d1d1d;
+  color: #ffffff;
+  border: none;
   padding-left: 35px;
   font-size: 15px;
-  border-radius: 8px;
+  transition: background-color 0.25s ease, padding-left 0.25s ease;
 }
 
-/* Efecto hover de las subopciones */
-mat-expansion-panel a[mat-list-item]:hover {
-  background-color: #302f2f;
-  color: rgb(218, 217, 217) ;
-
+.categorias-list .list-group-item:hover {
+  background-color: #000000;
+  padding-left: 40px;
 }
 
-mat-list-item{
-  color: #e0f2f1;
+.categorias-list .list-group-item.active {
+  background-color: #009688;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-/* BOTÓN DE CERRAR SESIÓN */
+/* =========================
+   CERRAR SESIÓN
+========================= */
+.sidebar-cerrar-sesion {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px;
+}
+
+
 .logout {
   color: #e53935 !important;
   font-weight: 600;
-  margin-top: 10px;
 }
 
 .logout mat-icon {
@@ -146,5 +178,3 @@ mat-list-item{
 .logout:hover {
   background-color: #ffebee;
 }
-
-

@@ -1,5 +1,6 @@
 <div class="perfil-container">
 
+  <!-- HEADER PERFIL -->
   <div class="perfil-header">
     <div class="perfil-info">
       <h2>{{ usuario.nombre }}</h2>
@@ -9,71 +10,117 @@
           : 'Administrador' }}
       </p>
     </div>
+    @if (esEstudiante() && !mostrarFormulario) {
+  <div class="panel-estudiante">
+
+    <div class="form-group">
+
+      <select id="categoria" [(ngModel)]="categoriaSeleccionada">
+        <option [ngValue]="null">Seleccionar Categoria</option>
+        @for (cat of categorias; track cat.id) {
+          <option [ngValue]="cat.id">{{ cat.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <button
+      class="btn-crear"
+      (click)="abrirFormularioNuevaObra()"
+      [disabled]="!categoriaSeleccionada">
+      Crear obra
+    </button>
+  </div>
+}
   </div>
 
+  <!-- BODY PERFIL -->
   <div class="perfil-body">
-
-    @if (esEstudiante() && !mostrarFormulario) {
-      <div class="panel-estudiante">
-        <h3>Crear obra</h3>
-
-        <label>Selecciona categoría:</label>
-        <select [(ngModel)]="categoriaSeleccionada">
-          <option [ngValue]="null">-- Seleccionar --</option>
-@for (cat of categorias; track cat) {
-  <option [ngValue]="cat.id">{{ cat.nombre }}</option>
-}
-
-        </select>
-
-        <button (click)="abrirFormularioNuevaObra()" [disabled]="!categoriaSeleccionada">
-          Crear obra
-        </button>
-      </div>
-    }
-
+    <!-- FORMULARIO -->
     @if (mostrarFormulario) {
       <app-formulario
-
-      [modelo]="obraEditando"
-      [categoriaSeleccionada]="categoriaSeleccionada"
-  (posteoFormulario)="guardarObra($event)"
-  (cancelarFormulario)="cerrarFormulario()">
+        [modelo]="obraEditando"
+        [categoriaSeleccionada]="categoriaSeleccionada"
+        (posteoFormulario)="guardarObra($event)"
+        (cancelarFormulario)="cerrarFormulario()">
       </app-formulario>
     }
 
-
-    @if (esEstudiante() && obras.length > 0) {
+    <!-- LISTA DE OBRAS DEL ESTUDIANTE -->
+    @if (esEstudiante() && obrasFiltradas.length > 0) {
       <div>
         <h3>Mis Obras</h3>
+
         <div class="obras-lista">
-          @for (obra of obras; track obra) {
+          @for (obra of obrasFiltradas; track obra.obraId) {
             <div class="obra-card">
-              <img [src]="'data:image/jpeg;base64,' + obra.imagen" alt="{{ obra.titulo }}">
+
+              <!-- ESTADO -->
+              <span class="estado"
+                [class.pendiente]="obra.estado_Obra === 0"
+                [class.aprobada]="obra.estado_Obra === 1"
+                [class.rechazada]="obra.estado_Obra === 2">
+                {{ obra.estado_Obra === 0 ? 'Pendiente' : obra.estado_Obra === 1 ? 'Aprobada' : 'Rechazada' }}
+              </span>
+              <!-- IMAGEN -->
+              <img [src]="'http://localhost:5201' + obra.imagen" alt="{{ obra.titulo }}">
+
+              <!-- INFO -->
               <div class="obra-info">
                 <h4>{{ obra.titulo }}</h4>
-                <p>{{ obra.descripcion }}</p>
+                <p>Artista: {{ obra.nombreUsuario}}</p>
+                <p>Descripción {{ obra.descripcion }}</p>
                 <p>Categoría: {{ getNombreCategoria(obra.categoriaId) }}</p>
                 <p>Precio: ${{ obra.precio }}</p>
               </div>
+
+              <!-- ACCIONES -->
               <div class="acciones-obra">
                 <button (click)="editarObra(obra)">Editar</button>
                 <button (click)="eliminarObra(obra.obraId)">Eliminar</button>
               </div>
+
             </div>
           }
         </div>
       </div>
     }
 
+    <!-- LISTA DE COMPRAS DEL VISITANTE -->
+    @if (esVisitante() && comprasFiltradas.length > 0) {
+      <div>
+        <h3>Mis Compras</h3>
 
-    @if (esVisitante()) {
+        <div class="obras-lista">
+          @for (obra of comprasFiltradas; track obra.obraId) {
+            <div class="obra-card">
+
+              <!-- IMAGEN -->
+              <img [src]="'http://localhost:5201' + obra.imagen" alt="{{ obra.titulo }}">
+
+              <!-- INFO -->
+              <div class="obra-info">
+                <h4>{{ obra.titulo }}</h4>
+                <p>Artista: {{ obra.nombreUsuario }}</p>
+                <p>Descripción: {{ obra.descripcion }}</p>
+                <p>Categoría: {{ obra.nombreCategoria }}</p>
+                <p>Precio: ${{ obra.precio }}</p>
+
+              </div>
+
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- MENSAJE VISITANTE (si no tiene compras) -->
+    @if (esVisitante() && compras.length === 0) {
       <div>
         <h3>Bienvenido visitante</h3>
         <p>Explora las obras disponibles en nuestra galería.</p>
       </div>
     }
 
-
   </div>
 </div>
+

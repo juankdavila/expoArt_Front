@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 import { ObraDTO, ObrasCreacionDTO } from '../../modelos/obras';
-import { ObraAdminDTO } from '../../modelos/obra.admin';
+
 
 
 @Injectable({ providedIn: 'root' })
@@ -42,6 +42,7 @@ export class ObraService {
   // =========================
   // 📄 PAGINACIÓN GENERAL
   // =========================
+  obtenerGaleriaPaginada(pagina: number, recordsPorPagina: number): Observable<any> { const params = new HttpParams() .set('pagina', pagina) .set('recordsPorPagina', recordsPorPagina); return this.http.get<any>(`${this.apiUrl}/galeria`, { params }); }
 
   obtenerObrasPaginacion(pagina: number, recordsPorPagina: number): Observable<ObraDTO[]> {
   const params = new HttpParams()
@@ -50,6 +51,9 @@ export class ObraService {
 
   return this.http.get<ObraDTO[]>(this.apiUrl, { params });
 }
+
+// ✅ Método para subir imagen
+
 
 // =========================
   // 📄 PAGINACIÓN GENERAL
@@ -66,7 +70,7 @@ cambiarDestacada(obraId: number, destacada: boolean) {
 // 🏠 HOME - OBRAS APROBADAS
 // =========================
 obtenerObrasAprobadas(): Observable<ObraDTO[]> {
-  return this.http.get<ObraDTO[]>(this.apiUrl);
+  return this.http.get<ObraDTO[]>(`${this.apiUrl}/galeria`);
 }
 
 obtenerObrasDestacadas(): Observable<ObraDTO[]> {
@@ -81,13 +85,15 @@ obtenerObrasDestacadas(): Observable<ObraDTO[]> {
 // ➕ CREAR OBRA
 // =========================
 crearObra(obra: ObrasCreacionDTO): Observable<ObraDTO> {
-  return this.http.post<ObraDTO>(this.apiUrl, obra).pipe(
-    tap(nuevaObra => {
-      const actuales = this.obrasSubject.value;
-      this.obrasSubject.next([nuevaObra, ...actuales]);
-    })
-  );
+  return this.http.post<ObraDTO>(this.apiUrl, obra);
 }
+  subirImagen(imagen: File): Observable<string> {
+  const formData = new FormData();
+  formData.append('archivo', imagen);
+  return this.http.post<{ url: string }>('http://localhost:5201/api/Upload',
+    formData) .pipe(map(resp => resp.url));
+  }
+
 
  // Actualizar obra
   actualizarObra(obraId: number, obra: ObrasCreacionDTO) {
@@ -103,6 +109,11 @@ crearObra(obra: ObrasCreacionDTO): Observable<ObraDTO> {
         })
       );
   }
+
+  //OBRAS COMPRADAS POR VISITANTE //
+  getObrasCompradasPorUsuario(usuarioId: number): Observable<ObraDTO[]> {
+    return this.http.get<ObraDTO[]>(`http://localhost:5201/api/compras/usuario/${usuarioId}/obras`); }
+
 
   // Eliminar obra
   eliminarObra(obraId: number): Observable<void> {

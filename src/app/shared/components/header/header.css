@@ -1,18 +1,24 @@
+
 /* CONTENEDOR GENERAL DEL HEADER */
 .header-wrapper {
-  width: 100%;
   position: fixed;
   top: 0;
-  z-index: 1000;
+  left: 0;
+  width: 100%;                 /* ocupa toda la pantalla */
+  height: 80px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   background-color: #36505a;
-  padding: 0.1rem 0;
+  z-index: 1000;
+  padding: 0.2rem 0;
   box-sizing: border-box;
-  transition: margin-left 0.4s ease;
+  transition: width 0.4s ease, left 0.4s ease;
 }
+
 
 /* Header desplazable con sidebar */
 .header-wrapper.shifted {
-  margin-left: 260px; /* ancho del sidebar */
+  left: 260px;                 /* se alinea con el sidebar */
+  width: calc(100% - 260px);   /* 🔥 se REDUCE, no se empuja */
 }
 
 /* BARRA SUPERIOR */
@@ -20,12 +26,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0.5rem;
+  height:75px;             /* 👈 coincide con el header */
+  padding: 0 0.8rem;
+  flex-wrap: nowrap;      /* 🔒 NO se reordena */
+  white-space: nowrap;
 }
 
 /* LOGO */
 .logo-img {
-  height: 100px;
+  margin-top: 10px;
+  height: 120px;
+  min-height: 120px;      /* 🔒 evita reducción */
+  max-height: 120px;
+
+  width: auto;
+  object-fit: contain;
 }
 
 .slogan {
@@ -66,56 +81,105 @@
 }
 
 /* USUARIO */
-.auth-area {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+
 
 .user-name {
-  color: #ffc107;
+  color: #ffffff;
   font-size: 0.9rem;
 }
 
+.user-circle {
+  width: 40px;             /* tamaño del círculo */
+  height: 40px;
+  border-radius: 50%;       /* lo hace redondo */
+  background-color: #2d4047; /* color de fondo (verde agua) */
+  color: white;             /* color de la letra */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
 /* BOTÓN MENÚ */
+/* BOTÓN MENÚ FUNCIONAL */
 .hamburger-btn-fixed {
   background: none;
   border: none;
   color: #ffffff;
   cursor: pointer;
+
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+
   font-family: "Poppins", sans-serif;
   font-weight: 500;
   font-size: 1.1rem;
-  padding: 0;
   text-transform: uppercase;
-  transition: transform 0.2s, color 0.2s;
-}
 
-.hamburger-btn-fixed mat-icon {
-  font-size: 20px;
+  padding: 8px 14px;       /* 🔥 ÁREA TÁCTIL */
+  border-radius: 6px;
+
+  position: relative;
+  z-index: 1100;           /* 🔥 POR ENCIMA DE TODO */
+
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .hamburger-btn-fixed:hover {
+  background: rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
 }
 
+/* Icono */
+.hamburger-btn-fixed mat-icon {
+  font-size: 22px;
+}
+
+/* SOLO ocultar visualmente */
 .hamburger-btn-fixed.hide {
   opacity: 0;
-  pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
+
 /* BARRA INSTITUCIONAL */
 .header-bottom {
-  background-color: #374549;
-  padding: 5px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  padding: 4px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
+/* BOTÓN IDENTIFÍCATE */
+.btn-identificate {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 6px 14px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Hover elegante */
+.btn-identificate:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Quitar focus azul de Bootstrap */
+.btn-identificate:focus,
+.btn-identificate:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 
 .institucion-text {
   color: #ffffff;
@@ -133,16 +197,23 @@
 
 /* Instagram */
 .social-icons a.instagram {
-  color: #E1306C;
+  color: #ffffff;
 }
 
 /* Facebook */
 .social-icons a.facebook {
-  color: #1877F2;
+  color: #ffffff;
 }
 
 .social-icons a:hover {
   transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .header-wrapper.shifted {
+    left: 0;
+    width: 100%;
+  }
 }
 
 

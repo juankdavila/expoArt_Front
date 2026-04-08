@@ -2,13 +2,14 @@
   <form (ngSubmit)="handleLogin()" class="login-form">
     <h6>Ingresa tu e-mail y contraseña para ingresar</h6>
     <h1 class="subtitle">Iniciar Sesión</h1>
+    <img src="/img/logoExpoArt.png" class="logo-img me-2" />
 
     <!-- Mostrar error -->
     <p class="error-msg" *ngIf="error">{{ error }}</p>
 
     <div class="form-group">
       <label for="email">E-mail</label>
-      <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="ejemplo@correo.com" required />
+      <input type="email" id="email" [(ngModel)]="email" name="email" placeholder="@correo.com" required />
     </div>
 
     <div class="form-group">

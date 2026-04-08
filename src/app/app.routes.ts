@@ -8,6 +8,8 @@ import { AuthGuard } from './core/guards/auth.guard/auth.guard';
 import { Perfil } from './pages/perfil/perfil';
 import { Admin } from './pages/admin/admin';
 import { Galeria } from './pages/galeria/galeria';
+import { Carrito } from './pages/carrito/carrito';
+import { Usuario } from './pages/admin/usuario/usuario';
 
 
 
@@ -16,44 +18,27 @@ export const routes: Routes = [
     path: 'layout',
     component: Layout,
     children: [
-      { path: '', component: Home }, // público
+      { path: '', component: Home },
 
-      // 🔐 ADMIN
-      {
-        path: 'admin',
-        component: Admin,
-        canActivate: [AuthGuard],
-        data: { roles: [1] }
-      },
+      // ADMIN
+      { path: 'admin', component: Admin, canActivate: [AuthGuard], data: { roles: [1] }},
+      { path: 'usuarios', component: Usuario, canActivate: [AuthGuard], data: { roles: [1] }},
+      
 
-      // 🎓 ESTUDIANTE
-      {
-        path: 'estudiante',
-        component: Home,
-        canActivate: [AuthGuard],
-        data: { roles: [2] }
-      },
 
-      // 👤 VISITANTE
-      {
-        path: 'visitante',
-        component: Home,
-        canActivate: [AuthGuard],
-        data: { roles: [3] }
-      },
-      { path: 'perfil', component: Perfil, canActivate: [AuthGuard],data: { roles: [2] } },
+      // ESTUDIANTE
+      { path: 'estudiante', component: Home, canActivate: [AuthGuard], data: { roles: [2,3] }},
+
+      // VISITANTE
+      { path: 'visitante', component: Home, canActivate: [AuthGuard], data: { roles: [3] }},
+      { path: 'perfil', component: Perfil, canActivate: [AuthGuard],data: { roles: [2,3] } },
       { path: 'galeria', component: Galeria, canActivate:[AuthGuard],data: {roles: [1,2,3]}},
-
+      { path: 'carrito', component: Carrito, canActivate: [AuthGuard], data: { roles: [2,3] }},
     ]
   },
 
   { path: 'login', component: Login },
   { path: 'register', component: Register },
-  { path: 'layout/perfil', component: Perfil },
-
-
-
-
   { path: '', redirectTo: 'layout', pathMatch: 'full' },
   { path: '**', redirectTo: 'layout' }
 ];

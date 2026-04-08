@@ -1,30 +1,39 @@
 import { Injectable } from '@angular/core';
-import { HttpInterceptor, HttpRequest, HttpHandler } from '@angular/common/http';
+import {
+  HttpInterceptor,
+  HttpRequest,
+  HttpHandler,
+  HttpEvent
+} from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
 
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
+
   constructor(private authService: AuthService) {}
 
-  intercept(req: HttpRequest<any>, next: HttpHandler) {
-  const token = this.authService.usuarioActual?.token;
-  console.log('Token en interceptor:', token);
+  intercept(
+    req: HttpRequest<any>,
+    next: HttpHandler
+  ): Observable<HttpEvent<any>> {
 
-  let cloned = req;
-  if (token) {
-    cloned = req.clone({
-      setHeaders: { Authorization: `Bearer ${token}` }
-    });
+    const token = this.authService.usuarioActual?.token;
+
+    // NO enviar token en login ni register
+    if (req.url.includes('/login') || req.url.includes('/register')) {
+      return next.handle(req);
+    }
+
+    // Agregar token solo si existe
+    if (token) {
+      req = req.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+    }
+
+    return next.handle(req);
   }
-
-  // Debug extra
-  console.log('➡️ URL:', cloned.url);
-  console.log('➡️ Method:', cloned.method);
-  console.log('➡️ Headers:', cloned.headers.keys().map(k => `${k}: ${cloned.headers.get(k)}`));
-  if (cloned.method === 'POST') {
-    console.log('➡️ Body:', cloned.body);
-  }
-
-  return next.handle(cloned);
-}
 }

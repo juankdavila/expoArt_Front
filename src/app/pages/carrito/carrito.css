@@ -1,0 +1,25 @@
+.custom-backdrop {
+  position: fixed;
+  top: 200px;                         /* 👈 altura REAL del header */
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 200px);
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 2000;
+}
+
+
+
+.custom-modal {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}

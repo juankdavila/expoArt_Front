@@ -1,9 +1,7 @@
-import { CategoriaService } from '../../shared/services/categoria.service';
 import { Component, inject, OnInit } from '@angular/core';
 import { ObraDTO } from '../../modelos/obras';
 import { ObraService } from '../../shared/services/obra.service'; // <-- Corregido
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { HttpResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 

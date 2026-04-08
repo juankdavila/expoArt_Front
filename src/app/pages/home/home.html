@@ -3,43 +3,86 @@
   <!-- Sección de bienvenida -->
   <section class="intro">
     <div class="intro-texto">
-      <h1 style="text-align: center;"><span class="resaltar">expoArt</span></h1>
-      <h5>
-        Un espacio donde podrás encontrar creatividad, inspiración y el arte de nuestros estudiantes.
-      </h5>
+      <h1>Bienvenidos a <span class="resaltar">expoArt</span></h1>
 
-      <!-- CTA para registro o ver galería -->
+      <h5>
+        Un espacio digital donde la creatividad y la inspiración
+      </h5>
+      <p class="intro-sub">
+        de nuestros estudiantes cobran vida.
+      </p>
+
       <div class="cta-home">
-        <a routerLink="/registro" class="btn-cta-llamativo">
-          🔥 Regístrate y explora las obras
-        </a>
-        <a routerLink="/galeria" class="btn-cta-llamativo">
-          🎨 Ver todas las obras
-        </a>
+        <button
+          mat-raised-button
+          color="primary"
+          class="btn-mat-cta"
+          routerLink="/layout/galeria"
+          [disabled]="loading">
+          Explorar Galería
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- PORTADA: Mejores obras -->
+  <!-- Exposiciones destacadas -->
   <section class="exposiciones-destacadas">
     <h2>Exposiciones Destacadas</h2>
+
+    @if (loading) {
+      <div class="loading-container">
+        <mat-spinner></mat-spinner>
+        <p>Cargando obras destacadas...</p>
+      </div>
+    }
+
     <div class="tarjetas">
-      @for(obra of ExposicionesDestacadas; track obra.obraId) {
+      @for (obra of ExposicionesDestacadas; track obra.obraId) {
         <div class="tarjeta">
-          <img [src]="'data:image/jpeg;base64,' + obra.imagen">
+
+
+            <img [src]="'http://localhost:5201' + obra.imagen" alt="{{ obra.titulo }}">
+
           <h3>{{ obra.titulo }}</h3>
-        
-          <p>{{ obra.descripcion }}</p>
 
-          <p class="meta">Precio: ${{ obra.precio }}</p>
+          <p class="meta">
+            <b>Artista:</b> {{ obra.nombreUsuario }}
+          </p>
 
+          <p class="meta">
+            <b>Descripción:</b> {{ obra.descripcion }}
+          </p>
+
+          <p class="meta">
+            <b>Categoría:</b> {{ obra.nombreCategoria }}
+          </p>
+
+          @if (obra.fechaPublicacion) {
+            <p class="meta fecha">
+              {{ obra.fechaPublicacion | date: 'dd/MM/yyyy' }}
+            </p>
+          }
 
         </div>
       }
     </div>
   </section>
 
+  <!-- CTA registro -->
+  <section class="cta-home">
+    <h5>
+      Si quieres conocer mas del talento de nuestros estudiantes Registrate gratis
+      </h5>
+
+    <button
+      mat-raised-button
+      color="primary"
+      class="btn-mat-cta"
+      routerLink="/register"
+      [disabled]="loading">
+      Identificate
+
+    </button>
+  </section>
+
 </main>
-
-
-

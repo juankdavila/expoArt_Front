@@ -1,80 +1,197 @@
-.galeria-home {
-  padding: 2rem;
-  font-family: 'Arial', sans-serif;
+/* ===============================
+   CONTENEDOR PRINCIPAL
+================================ */
+.contenido-principal {
+  margin-top: 50px;
+  padding: 80px 60px;
+  background: #f1f1f1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* ===============================
+   INTRODUCCIÓN
+================================ */
 .intro-galeria {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 40px;
 }
 
 .intro-galeria h1 {
-  font-size: 2.5rem;
-  color: #1abc9c; /* verde turquesa */
-  margin-bottom: 0.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2c2c2c;
 }
 
 .intro-galeria p {
-  font-size: 1.2rem;
-  color: #555;
+  font-size: 16px;
+  color: #666;
+  max-width: 700px;
+  margin: auto;
 }
 
-.galeria-obras .tarjetas {
+/* ===============================
+   GALERÍA
+================================ */
+.galeria-obras {
+  width: 100%;
+}
+
+/* ===============================
+   GRID TARJETAS (4 POR FILA)
+================================ */
+.tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  justify-items: center;
 }
 
+/* ===============================
+   TARJETA UNIFORME
+================================ */
 .tarjeta {
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-  overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
+  width: 100%;
+  max-width: 360px;
+  height: 620px;               /* 🔥 TODAS MISMO ALTO */
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.2rem;
+  border: 1px solid #ddd;
+
+  display: flex;
+  flex-direction: column;      /* 🔥 CLAVE */
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .tarjeta:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.18);
 }
 
+/* ===============================
+   IMAGEN UNIFORME
+================================ */
 .imagen-wrapper {
   width: 100%;
-  height: 200px;
-  overflow: hidden;
+  height: 300px;               /* 🔥 MISMO ALTO */
+  background-color: #f2f2f2;
+  border-radius: 14px;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
 }
 
 .imagen-wrapper img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
+  object-fit: contain;         /* 🔥 NO DEFORMA */
+  border-radius: 10px;
 }
 
-.tarjeta:hover img {
-  transform: scale(1.05);
-}
-
+/* ===============================
+   INFORMACIÓN TARJETA
+================================ */
 .info-tarjeta {
-  padding: 1rem;
+  flex: 1;                     /* 🔥 OCUPA ESPACIO */
+  overflow: hidden;
 }
 
 .info-tarjeta h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #185838;
+  margin-bottom: 6px;
 }
 
-.info-tarjeta p {
-  font-size: 0.95rem;
-  color: #666;
-  margin-bottom: 0.5rem;
-  height: 40px;
+/* ===============================
+   TEXTO CONTROLADO
+================================ */
+.meta {
+  font-size: 0.9rem;
+  color: #4a4a4a;
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.info-tarjeta small {
-  color: #1abc9c;
+/* ===============================
+   ACCIONES (BOTONES ABAJO)
+================================ */
+.acciones-tarjeta {
+  margin-top: auto;            /* 🔥 EMPUJA ABAJO */
+  padding-top: 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.acciones-tarjeta button {
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.precio {
+  font-size: 1rem;
   font-weight: bold;
+  color: #247968;
+}
+
+/* ===============================
+   NO DISPONIBLE
+================================ */
+.no-disponible {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #ccc;
+  color: #333;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+/* ===============================
+   PAGINACIÓN
+================================ */
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 1200px) {
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    height: auto;
+  }
 }

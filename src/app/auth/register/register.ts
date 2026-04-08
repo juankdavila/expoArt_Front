@@ -33,7 +33,7 @@ export class Register {
     Swal.fire({
       icon: 'warning',
       title: 'Contraseña inválida',
-      text: 'La contraseña debe tener al menos 6 caracteres'
+      text: 'La contraseña debe tener al menos 8 caracteres'
     });
     return;
   }
@@ -55,13 +55,15 @@ export class Register {
       });
     },
     error: (err) => {
+      const mensajeError =
+      err?.error?.errors?.Contrasena?.[0] ||
+          err?.error?.errors?.Email?.[0] ||
+          err?.error?.message ||
+          'Ocurrió un error inesperado';
       Swal.fire({
         icon: 'error',
         title: 'Error en el registro',
-        text:
-          err?.error?.errors?.Contrasena?.[0] ??
-          err?.error ??
-          'Ocurrió un error inesperado',
+        text: mensajeError,
         confirmButtonColor: '#e74c3c'
       });
     }

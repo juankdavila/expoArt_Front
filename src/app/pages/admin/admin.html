@@ -1,22 +1,36 @@
 <h2 class="titulo">Panel del Administrador</h2>
 
+  @if(loading) {
+      <div class="loading-container">
+        <mat-spinner></mat-spinner>
+        <p>Cargando obras...</p>
+      </div>
+    }
+
 <div class="grid-tarjetas">
   @for (obra of obrasFiltradas; track obra.obraId) {
     <div class="card-obra">
 
       <div class="imagen-contenedor">
-        <img [src]="'data:image/jpeg;base64,' + obra.imagen">
+        <img [src]="'http://localhost:5201' + obra.imagen" alt="{{ obra.titulo }}">
+
+
       </div>
 
       <div class="contenido">
-        <h3>{{ obra.titulo }}</h3>
+        <h3 style="text-align: center;">{{ obra.titulo }}</h3>
 
-        <p class="meta">Artista: {{ obra.nombreUsuario }}</p>
-        <p class="meta">Categoría: {{ obra.nombreCategoria }}</p>
+        <p class="meta"><b>Artista: </b> {{ obra.nombreUsuario }}</p>
+        <p Class="meta"><b>Descripción: </b> {{obra.descripcion}}</p>
+        <p class="meta"><b>Categoría: </b> {{ obra.nombreCategoria }}</p>
 
-        <p class="meta" *ngIf="obra.fechaPublicacion">
-          {{ obra.fechaPublicacion | date:'dd/MM/yyyy' }}
-        </p>
+        @if (obra.fechaPublicacion) {
+          <p class="meta">Fecha Publicación:
+          {{ obra.fechaPublicacion | date: 'dd/MM/yyyy' }}
+          </p>
+
+        }
+
 
         <p class="estado">
           {{
@@ -34,21 +48,34 @@
             <button class="btn rechazar" (click)="rechazarObra(obra.obraId)">
               Rechazar
             </button>
+
           </div>
         }
 
+        <div class="acciones">
+  <button class="btn eliminar" (click)="eliminarObra(obra.obraId)">
+    Eliminar
+  </button>
+</div>
+
         @if (obra.estado_Obra === 1) {
-  <div class="acciones">
-    <button
-      class="btn destacar"
-      (click)="cambiarDestacada(obra)">
-      {{ obra.destacada ? 'Quitar destacada' : 'Destacar en Home' }}
-    </button>
-  </div>
-}
+          <div class="acciones">
+            <button
+            class="btn destacar"
+            (click)="cambiarDestacada(obra)">
+            {{ obra.destacada ? 'Quitar destacada' : 'Destacar en Home' }}
+            </button>
+
+        </div>
+  }
       </div>
 
     </div>
   }
-</div>
 
+</div>
+<div class="paginacion">
+  <button mat-button (click)="anterior()" [disabled]="page === 1">Anterior</button>
+  <span>Página {{ page }} de {{ totalPaginas }}</span>
+  <button mat-button (click)="siguiente()" [disabled]="page >= totalPaginas">Siguiente</button>
+</div>

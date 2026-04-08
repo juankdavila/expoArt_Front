@@ -36,11 +36,14 @@
   text-align: center;
   animation: fadeIn 0.8s ease;
 }
-
+.logo-img {
+  width: 120px;
+  margin-bottom: 15px;
+}
 .subtitle {
   font-size: 22px;
   margin-bottom: 25px;
-  color: #3ca1c9;
+  color: #ffffff;
   letter-spacing: 1px;
 }
 

@@ -1,6 +1,7 @@
 <div class="register-container">
   <form (ngSubmit)="handleRegister()" class="register-form">
-  <h1>Registro de Usuario</h1>
+  <h1>Crea una cuenta gratis para acceder a la galeria</h1>
+    <img src="/img/logoExpoArt.png" class="logo-img me-2" />
 
   @if (mensaje) {
       <p style="color: green">{{ mensaje }}</p>
@@ -12,22 +13,24 @@
 
   <div class="form-group">
     <label for="nombre">Nombre</label>
-    <input id="nombre" [(ngModel)]="nombre" name="nombre" type="text" required />
+    <input id="nombre" [(ngModel)]="nombre" name="nombre" type="text" placeholder="Nombre" required />
   </div>
 
   <div class="form-group">
-    <label for="email">Email</label>
-    <input id="email" [(ngModel)]="email" name="email" type="email" required />
+    <label for="email">E-mail</label>
+    <input id="email" [(ngModel)]="email" name="email" type="email" placeholder="@correo.com" required />
   </div>
 
   <div class="form-group">
     <label for="contrasena">Contraseña</label>
-    <input id="contrasena" [(ngModel)]="contrasena" name="contrasena" type="password" required />
+    <input id="contrasena" [(ngModel)]="contrasena" name="contrasena" type="password" placeholder="********" required />
   </div>
 
 
 
-  <button type="submit">Registrarse</button>
+  <button type="submit" class="btn-register">
+  Registrarse
+</button>
 </form>
 
 </div>

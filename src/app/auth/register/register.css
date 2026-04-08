@@ -1,133 +1,163 @@
-/* CONTENEDOR GENERAL */
+/* ===================== CONTENEDOR REGISTER ===================== */
 .register-container {
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh; /* ocupa toda la altura de la pantalla */
-  background: linear-gradient(to right, #e0f7f1, #f4f6f6);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 1rem;
+  background-color: rgb(0, 0, 0);
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
 }
 
-/* FORMULARIO COMO TARJETA */
+/* Imagen decorativa a la izquierda */
+.register-container::before {
+  content: '';
+  position: relative;
+  flex: 1;
+  background: url('https://i.imgur.com/NEI0xfw.png') no-repeat center center/cover;
+  border-radius: 20px;
+  height: 60%;
+  max-width: 600px;
+  box-shadow: transparent;
+}
+
+/* ===================== CAJA REGISTER ===================== */
 .register-form {
-  background-color: #ffffff;
-  padding: 2rem 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 420px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 420px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 10px 35px rgba(255, 255, 255, 0.4);
+  color: #fff;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
 }
 
-.register-form:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+/* Logo */
+.logo-img {
+  width: 120px;
+  margin-bottom: 15px;
 }
 
-/* TITULOS */
+/* Título */
 .register-form h1 {
-  font-size: 1.8rem;
-  color: #185838;
-  text-align: center;
-  margin-bottom: 1.5rem;
+  font-size: 22px;
+  margin-bottom: 25px;
+  color: #ffffff;
+  letter-spacing: 1px;
 }
 
-.register-form h6 {
-  font-size: 0.95rem;
-  color: #4a4a4a;
-  text-align: center;
-  margin-bottom: 1rem;
-}
-
-/* FORM GROUP */
+/* ===================== FORMULARIO ===================== */
 .form-group {
-  margin-bottom: 1rem;
   display: flex;
   flex-direction: column;
+  margin-bottom: 20px;
 }
 
 .form-group label {
-  margin-bottom: 0.3rem;
-  font-weight: 600;
-  color: #374549;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #e0e0e0;
 }
 
-.form-group input,
-.form-group select {
-  padding: 0.6rem 0.8rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #1abc9c;
-  box-shadow: 0 0 5px rgba(26, 188, 156, 0.4);
+.form-group input {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
   outline: none;
+  transition: all 0.3s ease;
 }
 
-/* BOTON */
-button[type="submit"] {
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-group input:focus {
+  border-color: #3ca1c9;
+  box-shadow: 0 0 8px rgba(9, 82, 110, 0.6);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===================== BOTÓN REGISTER ===================== */
+.btn-register {
   width: 100%;
-  padding: 0.7rem;
-  background-color: #1abc9c;
-  color: white;
-  font-weight: bold;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #FF8235, #3ca1c9);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 0.8rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 195, 163, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 10px;
 }
 
-button[type="submit"]:hover {
-  background-color: #16a085;
+.btn-register:hover {
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 195, 163, 0.6);
 }
 
-button[type="submit"]:active {
-  transform: translateY(1px);
+/* ===================== MENSAJES ===================== */
+.error-msg {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-bottom: 15px;
 }
 
-/* TEXTO DE REGISTRO/INICIO DE SESION */
+.success-msg {
+  color: #2ecc71;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* ===================== TEXTO LOGIN ===================== */
 .registro-texto {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  text-align: center;
-  color: #374549;
+  margin-top: 15px;
+  font-size: 14px;
 }
 
 .registro-texto a {
-  color: #1abc9c;
+  color: #3ca1c9;
   text-decoration: none;
-  font-weight: 600;
-  transition: color 0.2s;
 }
 
 .registro-texto a:hover {
-  color: #16a085;
   text-decoration: underline;
 }
 
-/* MENSAJES DE ERROR */
-.error-msg {
-  color: #e74c3c;
-  font-size: 0.85rem;
-  margin-bottom: 0.8rem;
-  text-align: center;
+/* ===================== ANIMACIÓN ===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* INFORMACION DEL USUARIO (opcional) */
-.usuario-info {
-  background-color: #e0f7f1;
-  padding: 0.8rem 1rem;
-  border-radius: 8px;
-  margin-top: 1rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #185838;
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 480px) {
+  .register-form {
+    padding: 35px 25px;
+  }
+
+  .register-form h1 {
+    font-size: 20px;
+  }
+
+  .logo-img {
+    width: 100px;
+  }
 }

@@ -1,0 +1,83 @@
+<div class="container mt-3">
+  <h3 class="text-center" style="color: chocolate;">Mi Carrito de Compras</h3>
+  <hr />
+
+  <table class="table table-bordered table-striped text-center align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Artista</th>
+        <th>Categoría</th>
+        <th>Imagen</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Total</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of listaCarrito; track item.detalleId) {
+        <tr>
+          <td>{{ item.obraId }}</td>
+          <td>{{ item.obra.titulo }}</td>
+          <td>{{ item.obra.nombreUsuario }}</td>
+          <td>{{ item.obra.nombreCategoria }}</td>
+
+          <td>
+            <img
+              [src]="'http://localhost:5201' + item.obra.imagen"
+              alt="obra"
+              width="180"
+              height="180"
+              style="object-fit: cover; border-radius: 6px;"
+            >
+          </td>
+
+          <td style="max-width: 120px;">
+            <input
+              type="number"
+              class="form-control form-control-sm text-center"
+              min="1"
+              [(ngModel)]="item.cantidad"
+              (change)="actualizarCantidad(item)"
+            >
+          </td>
+
+          <td>{{ item.obra.precio | currency }}</td>
+          <td>{{ (item.obra.precio || 0) * (item.cantidad || 1) | currency }}</td>
+
+          <td>
+            <button class="btn btn-danger btn-sm"
+                    (click)="eliminarItem(item.detalleId)">
+              🗑 Eliminar
+            </button>
+          </td>
+        </tr>
+      }
+
+      @if (listaCarrito.length === 0) {
+        <tr>
+          <td colspan="8">No hay obras en el carrito.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="mt-3 text-end">
+    <h5>Total: {{ totalCarrito | currency }}</h5>
+
+    <button class="btn btn-dark me-2" (click)="solicitarContacto(listaCarrito[0])">
+      Contactar al artista
+    </button>
+
+    <button class="btn btn-success"
+            (click)="finalizarCompra()"
+            [disabled]="!listaCarrito.length">
+      Finalizar compra
+    </button>
+  </div>
+</div>
+
+

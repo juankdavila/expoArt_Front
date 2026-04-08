@@ -1,0 +1,98 @@
+  <div class="page-container">
+  <h2 class="titulo">Gestión de Usuarios</h2>
+
+
+  <div class="crear-admin">
+
+  <!-- BOTÓN PRINCIPAL -->
+  <button class="btn-toggle" (click)="mostrarFormulario = !mostrarFormulario">
+    {{ mostrarFormulario ? 'Cancelar' : 'Crear Administrador' }}
+  </button>
+
+  <!-- FORMULARIO (solo cuando mostrarFormulario = true) -->
+  <form *ngIf="mostrarFormulario" (ngSubmit)="crearAdmin()">
+    <input
+      type="text"
+      name="nombre"
+      [(ngModel)]="nuevoAdmin.nombre"
+      placeholder="Nombre"
+      required
+    >
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="nuevoAdmin.email"
+      placeholder="Email"
+      required
+    >
+
+    <input
+      type="password"
+      name="contrasena"
+      [(ngModel)]="nuevoAdmin.contrasena"
+      placeholder="Contraseña"
+      required
+      minlength="6"
+    >
+
+    <button type="submit">Guardar Admin</button>
+  </form>
+
+  <div *ngIf="mensajeAdmin" class="mensaje">{{ mensajeAdmin }}</div>
+  <div *ngIf="errorAdmin" class="error">{{ errorAdmin }}</div>
+
+</div>
+
+
+
+
+
+  <div class="tabla-container">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (usuario of usuarios; track usuario.usuarioId) {
+          <tr>
+            <td>{{ usuario.usuarioId }}</td>
+            <td>{{ usuario.nombre }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>
+              <span class="rol" [ngClass]="'rol-' + usuario.rolId">
+                {{
+                  usuario.rolId === 1 ? 'Admin' :
+                  usuario.rolId === 2 ? 'Estudiante' :
+                  'Visitante'
+                }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button class="btn eliminar" style="color: rgb(255, 0, 0);" (click)="eliminar(usuario.usuarioId)"><i class="fa-solid fa-trash"></i></button>
+              <button
+    class="btn estado"
+    [ngClass]="usuario.estado ? 'activo' : 'inactivo'"
+    (click)="cambiarEstado(usuario)">
+    <i
+      class="fa-solid"
+      [class.fa-toggle-on]="usuario.estado"
+      [class.fa-toggle-off]="!usuario.estado"
+    ></i>
+  </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+
+  </div>

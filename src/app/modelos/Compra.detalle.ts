@@ -1,0 +1,1 @@
+export interface ComprobanteCompra { mensaje: string; compraId: number; fecha: string; total: number; estado: string; detalles: { obraId: number; titulo: string; precioUnitario: number; cantidad: number; subtotal: number; imagen: string; artista: string; categoria: string; }[]; }

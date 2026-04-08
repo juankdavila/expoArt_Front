@@ -1,27 +1,66 @@
-<main class="galeria-home">
-
-  <!-- Introducción motivadora -->
+<main class="contenido-principal">
+  <!-- Introducción -->
   <section class="intro-galeria">
-    <h1>🎨 Galería de Arte</h1>
+    <h1>Galería de Arte</h1>
     <p>Explora la creatividad de nuestros artistas. ¡Déjate inspirar por cada obra!</p>
   </section>
 
-  <!-- Galería de obras -->
-  <section class="galeria-obras">
+  @if(loading) {
+      <div class="loading-container">
+        <mat-spinner></mat-spinner>
+        <p>Cargando obras...</p>
+      </div>
+    }
+
+  <section class="galeria-obras" @if(!loading)>
     <div class="tarjetas">
-      @for(obra of obras; track $index) {
+      @for (obra of obrasFiltradas; track obra.obraId) {
         <div class="tarjeta">
+
           <div class="imagen-wrapper">
-            <img [src]="'data:image/jpeg;base64,' + obra.imagen" alt="{{obra.titulo}}">
+
+              <img [src]="'http://localhost:5201' + obra.imagen" alt="{{ obra.titulo }}">
           </div>
+
           <div class="info-tarjeta">
-            <h3>{{obra.titulo}}</h3>
-            <p>{{obra.descripcion}}</p>
-            <small>👨‍🎨 {{obra.nombreUsuario}}</small>
+            <h3 style="text-align: center;">{{ obra.titulo }}</h3>
+            <small class="meta"><b>Artista: </b>{{ obra.nombreUsuario }}</small>
+            <p class="meta"><b>Descripción: </b>{{ obra.descripcion }}</p>
+            <p class="meta"><b>Categoría: </b> {{ obra.nombreCategoria }}</p>
+            @if (obra.fechaPublicacion) {
+              <p class="meta"><b>Fecha Publicación:</b>
+              {{ obra.fechaPublicacion | date: 'dd/MM/yyyy' }}
+              </p>
+            }
           </div>
+
+          <div class="acciones-tarjeta">
+            @if (obra.disponible) {
+              <button mat-raised-button color="accent"
+              (click)="agregarAlCarrito(obra, $event)"
+              style="color: black;"> <i class="bi bi-cart3"
+              style="color: rgb(0, 0, 0);"></i> Agregar al carrito </button>
+            } @else {
+              <span class="no-disponible"> ❌ No disponible </span> }
+
+            <span class="precio">
+              {{ obra.precio | currency }}
+            </span>
+          </div>
+
         </div>
       }
     </div>
   </section>
+
+  <!-- 🔹 Botones de navegación -->
+<div class="paginacion">
+  <button mat-button (click)="anterior()" [disabled]="page === 1">Anterior</button>
+  <span>Página {{ page }} de {{ totalPaginas }}</span>
+  <button mat-button (click)="siguiente()" [disabled]="page >= totalPaginas">Siguiente</button>
+</div>
+
+
+
 
 </main>

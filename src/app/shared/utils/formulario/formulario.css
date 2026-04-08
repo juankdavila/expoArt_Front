@@ -14,7 +14,7 @@
 /* Campos de Material */
 mat-form-field {
   width: 100%;
-  font-size: 0.9rem; /* tamaño de fuente más pequeño */
+  box-sizing: border-box; /* tamaño de fuente más pequeño */
 }
 
 mat-label {
@@ -27,7 +27,11 @@ mat-label {
 textarea[matInput] {
   resize: none;
   font-size: 0.9rem;
+  min-height: 90px;
+  line-height: 1.4;
+  box-sizing: border-box;
 }
+
 
 /* Imagen seleccionada */
 app-input-img {

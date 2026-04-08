@@ -1,0 +1,139 @@
+.page-container {
+  margin-top: 130px;
+  padding: 40px; /* un poco más de espacio */
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+
+  /* CENTRAR CONTENIDO HORIZONTALMENTE */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo {
+  font-size: 28px; /* un poco más grande */
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.crear-admin {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  max-width: 400px;
+}
+
+.crear-admin input {
+  display: block;
+  margin-bottom: 10px;
+  width: 100%;
+  padding: 6px;
+}
+
+.crear-admin button {
+  padding: 6px 12px;
+}
+
+.mensaje {
+  color: green;
+  margin-top: 5px;
+}
+
+.error {
+  color: red;
+  margin-top: 5px;
+}
+
+
+.tabla-container {
+  overflow-x: auto;
+
+  /* Centrar la tabla */
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.tabla {
+  width: 90%;          /* más ancho que antes */
+  max-width: 1200px;   /* límite mayor para pantallas grandes */
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08); /* sombra más visible */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tabla th,
+.tabla td {
+  padding: 14px; /* más espacio */
+  border-top: 1px solid #e5e7eb;
+  text-align: center; /* Centrar contenido de celdas */
+}
+
+.tabla th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
+.tabla tr:hover {
+  background-color: #f9fafb;
+}
+.acciones {
+  display: flex;           /* pone los botones en fila */
+  align-items: center;     /* centra verticalmente los iconos */
+  justify-content: center; /* opcional: centra todo horizontalmente */
+  gap: 8px;                /* separación entre botones */
+}
+.acciones button {
+  display: flex;           /* para que el icono se centre dentro del botón */
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.btn.eliminar {
+  color: white;
+}
+
+.btn.estado.activo {
+  background-color: #4CAF50; /* verde */
+  color: white;
+}
+
+.btn.estado.inactivo {
+  background-color: #dfa60c; /* naranja */
+  color: white;
+}
+.btn-toggle {
+  padding: 10px 16px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1f2937;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-toggle:hover {
+  background-color: #111827;
+}
+
+.rol {
+  padding: 6px 12px; /* un poco más grande */
+  border-radius: 14px;
+  font-size: 14px;   /* texto más grande */
+  font-weight: 600;
+}
+
+.rol-1 { background-color: #dbeafe; color: #1e40af; }
+.rol-2 { background-color: #dcfce7; color: #166534; }
+.rol-3 { background-color: #fef3c7; color: #92400e; }
+
